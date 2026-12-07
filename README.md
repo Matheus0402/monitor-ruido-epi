@@ -1,4 +1,60 @@
-# Monitor de ruído e protetor auricular
+# Monitor de ruído ocupacional e verificação de EPI
+
+**Occupational Noise & Hearing Protection Monitoring**
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white) ![DSP](https://img.shields.io/badge/DSP-Fourier%20%7C%20Wavelets-146C60) ![ML](https://img.shields.io/badge/ML-Random%20Forest%20%7C%20SVM-334155)
+
+Pesquisa acadêmica do Grupo 3 de **Análise de Sistemas Lineares (SLCO4A)** — Engenharia de Computação, UTFPR Apucarana, 2026/2.
+
+Este fork preserva o projeto coletivo desenvolvido no [repositório original de Felipe Caruzzo Rosini](https://github.com/Caruzz0o/monitor-ruido-epi), com sua implementação, dados, documentação técnica e histórico.
+
+## Pesquisa | Research
+
+**Análise do ruído de uma confecção de bonés por meio de sinais e sistemas lineares e verificação automática de protetor auricular: um estudo de caso.**
+
+O protótipo integra análise de sinais acústicos e visão computacional para investigar o ruído de uma linha de costura de bonés. A cadeia de medição inclui ponderação A, cálculo de LAeq, gatilho com histerese e verificação de protetor auricular por câmera.
+
+*An academic case study combining acoustic signal processing and computer vision to monitor simulated industrial noise and check hearing protection.*
+
+![Diagrama de blocos original do sistema](figuras/fig01_fluxograma.png)
+
+## Resultados experimentais | Experimental results
+
+| Indicador / Metric | Resultado / Result |
+| --- | ---: |
+| Cenários de ruído sintético / Synthetic noise scenarios | 5 |
+| F1 do gatilho com histerese / Hysteresis trigger F1 | 0.96 |
+| Comutações do gatilho em 8 min, sem → com histerese | 32 → 4 |
+| F1 da classe sem protetor (wavelet 2D + cor, Random Forest) | 0.76 |
+| Erro médio de estimação das fundamentais de oito máquinas simuladas | 0.11 Hz |
+
+Os valores são os reportados no artigo do grupo, não novos ensaios realizados para este fork.
+
+### Análise espectral e tempo-frequência
+
+![Espectro original e harmônicas](figuras/fig03b_espectro.png)
+
+![Comparação original STFT e wavelet](figuras/fig03d_tempo_freq.png)
+
+### Gatilho de monitoramento
+
+![Resultados originais do gatilho](figuras/fig04a_gatilho.png)
+
+## Autores | Authors
+
+- Felipe Caruzzo Rosini — [Caruzz0o](https://github.com/Caruzz0o)
+- João Victor Lourenço
+- João Vitor Prissão Oliveira
+- José Matheus Cristo — [Matheus0402](https://github.com/Matheus0402)
+- Pedro Cavalcante Antunes
+
+## Escopo e limitações | Scope and limitations
+
+O ruído industrial foi sintetizado; os ensaios do microfone utilizaram aplicativo como referência, e os testes de webcam foram realizados com uma pessoa em um ambiente. O F1 de 0,76 não estabelece confiabilidade para uso industrial. O gatilho usa um limiar operacional inspirado na NR-15, não uma avaliação completa da exposição diária. Este protótipo não substitui medição ocupacional certificada ou avaliação profissional.
+
+---
+
+## Documentação técnica original | Original technical documentation
 
 Estudo de caso do **Grupo 3** de Análise de Sistemas Lineares (SLCO4A), UTFPR.
 
